@@ -24,7 +24,9 @@
 	"use strict";
 
 	// Unvan belirteci ya nokta ya da boşlukla bitmeli ("Dr A", "Prof. Dr. Ahmet"); "Fraser", "Peel" gibi adlar dokunulmaz kalır
-	const UNVAN = /^(?:(?:prof|doç|doc|dr|arş|ars|gör|gor|yrd|öğr|ogr|üyesi|uyesi|av|avukat|hâkim|hakim|savcı|savci|assoc|asst|assistant|associate|professor|mr|mrs|ms|phd|ph\.d|md|llm|ll\.m|jd|j\.d|dipl|habil|emeritus|rev|sayın|sayin)(?:\.\s*|\s+))+/iu;
+	const UNVAN = /^(?:(?:prof|doç|doc|dr|arş|ars|gör|gor|yrd|öğr|ogr|üyesi|uyesi|av|avukat|assoc|asst|assistant|associate|professor|mr|mrs|ms|phd|ph\.d|llm|ll\.m|jd|j\.d|dipl|habil|emeritus|rev|sayın|sayin)(?:\.\s*|\s+))+/iu;
+	// Unvan da ilk ad da olabilir ("Hakim Murat", "Md. Rahman" = Muhammed): silinmez, uyarı verilir
+	const UNVAN_BELIRSIZ = /^(?:h[aâ]kim|savc[ıi]|md)(?:\.\s*|\s+)\p{L}/iu;
 	const UNVAN_SON = /(?:(?:,\s*|\s+)(?:phd|ph\.d\.?|md|llm|ll\.m\.?|jd|j\.d\.?|esq\.?|dr\.?|\(dr\.?\)|\(prof\.?\)|\(ed\.?\)|\(eds\.?\)|\(hrsg\.?\)|\(çev\.?\)|\(der\.?\)|\(haz\.?\)))+\s*$/iu;
 	const PARCACIK = new Set("von van der den de del della di da du la le des do dos das y e af zu zum zur ter ten op 't bin ibn binti al el ul".split(" "));
 	const KURUM = /(üniversite|universit|bakanl|ministry|kurul|kurum|mahkeme|court|derne|vakf|vakıf|foundation|merkez|center|centre|enstit|institut|komisyon|commission|komite|committee|birli|union|dergi|journal|yayın|yayin|press|publish|daire|başkanl|baskanl|müdürl|mudurl|belediye|municipal|baro|bar assoc|ajans|agency|banka|bank|konsey|council|office|ofis|organi[sz]ation|örgüt|orgut|ministry|group|grup|association|society|board|nations|parliament|parlamento|meclis|assembly|department|service|hizmet|project|proje|program|fund|fon|chamber|oda|authority|otorite|school|okul|college|academy|akademi|network|ağı|partners|inc\b|ltd|gmbh|llc|a\.ş|aş\b|şti|t\.c\.|cumhuriyet|devlet|government|hükümet|hukumet|et al|editors?|eds?\.|law|hukuk|rights|hakları|studies|çalışmalar|türkiye|turkey|avrupa|europe|birleşmiş|united|international|uluslararası|milli|millî|national|federal|genel|general|komisyonu|sekreter|secretar|lab|team|ekip|working|çalışma|forum|platform|initiative|girişim|observatory|watch|wikipedia|anonim|anonymous|oecd|unesco|who|ilo|imf)/iu;
@@ -220,6 +222,10 @@
 				else if (baglam.dil == "tr" && kisiGibi(t) && !tamamiBuyuk(t) && TURK_HARF.test(t)) {
 					uyarilar.push({ indeks: i, mesaj: `Tek alana yazılmış kişi adı olabilir: “${t}” (ad/soyadı elle ayırın)` });
 				}
+			}
+
+			if (c.fieldMode == 0 && UNVAN_BELIRSIZ.test(c.firstName.replace(/İ/g, "i"))) {
+				uyarilar.push({ indeks: i, mesaj: `“${c.firstName}”: ilk kelime unvan da ad da olabilir; silinmedi, elle kontrol edin` });
 			}
 
 			// iki alana bölünmüş kurum adı ("ÜSKÜDAR" + "ÜNİVERSİTESİ"): değiştirilmez, uyarı verilir

@@ -23,7 +23,7 @@ Ayarlar › Gelişmiş › Yapılandırma Düzenleyicisi'nde `extensions.metadat
 | Küçük harfli / cümle düzenli Türkçe başlık | `Türk idare hukukunda kamu yararı ve Danıştay → Türk İdare Hukukunda Kamu Yararı ve Danıştay` | orta |
 | İngilizce başlık | `HUMAN RIGHTS APPROACH TO …`, `Human rights approach to …` → `Human Rights Approach to …` (Title Case) | orta |
 | Kısa başlık | boşsa ya da kelime ortasında kesikse (`Yeni Bir Dönemin Başlang`) başlıktan üretilir | orta |
-| Tamamı büyük dergi / kurum adı | `ANKARA ÜNİVERSİTESİ HUKUK FAKÜLTESİ DERGİSİ → Ankara Üniversitesi Hukuk Fakültesi Dergisi` | orta |
+| Tamamı büyük dergi / kurum adı (eserin değil, adın kendi diliyle) | `ANKARA ÜNİVERSİTESİ HUKUK FAKÜLTESİ DERGİSİ → Ankara Üniversitesi Hukuk Fakültesi Dergisi`; Türkçe makalede de `CLIMATE CHANGE LITIGATION → Climate Change Litigation` | orta |
 | Dil alanı | boş → `tr`; `tr-TR`, `tur`, `Turkish` → `tr`; Türkçe başlıkta `en` → `tr` | yüksek / orta |
 | Yazar adları | `YILMAZ, AHMET → Yılmaz, Ahmet`; `Prof. Dr.`, `Arş. Gör.`, `Av.` silinir; `Soyad, Ad` tek alandan ayrılır; `Yilmaz`, `Işik → Yılmaz`, `Işık`; `Yrd.doç.dr.ali → Ali` | yüksek / orta |
 | Kopuk kelimeler | `hu- kuk → hukuk` (yalnızca Türkçe metinde; `ön- ve son-` korunur) | orta |
@@ -33,7 +33,8 @@ da, de` bağlaçları ile `mı/mi/mu/mü` soru eki küçük kalır (ilk kelime v
 hep büyük). **Kısaltmalar** (AİHM, TBMM, İYUK…), iç büyük harfli adlar (ChatGPT, e-Devlet), **kesme işaretli
 ekler** (`Türkiye'de`, `AİHM'nin`), Roma rakamları, parantez içi kısaltmalar (`(IOI)`), `m.`/`f.`/`v.` gibi atıf
 kısaltmaları ve `Islah-ı`, `Şûrâ-yı` gibi izafet ekleri korunur. Ardından `m.`/`md.` gelen kanun kısaltmaları
-(`HUMK m. 87`) listede olmasa da büyük kalır; Latince kalıplar (`SUI GENERIS → Sui Generis`, `non bis in idem`) Türkçe
+(`HUMK m. 87`) listede olmasa da büyük kalır; tamamı büyük başlıkta listede olmayan kısaltma,
+özette parantez içinde (`(XYZ)`) ya da ekli (`XYZ'nin`) geçiyorsa tanınır; Latince kalıplar (`SUI GENERIS → Sui Generis`, `non bis in idem`) Türkçe
 `ı` almaz. Başlığın ortasındaki İngilizce kısaltma açılımı korunur ve kısaltması büyük yazılır
 (`Sıgma (support For … Management) → SIGMA (Support for … Management)`). Başlığın yalnızca bir kısmı TAMAMI BÜYÜK yazılmışsa
 (`KAMU MALİ KRİZİ VE YEREL YÖNETİMLER -Yerel…`) o kısım da çevrilir. **İki dilli başlıklarda** (`Türkçe başlık /
@@ -54,7 +55,9 @@ kelimesi PDF'te daha uzunsa (`… Perspektif` / PDF'te `… PERSPEKTİFİ`) baş
 Sözlükte olmayan özel adlar ve küçük kalması istenen kelimeler için **istisna listesi** vardır (listedeki
 yazım aynen korunur).
 
-Yapmadıkları: diakritiksiz Türkçeyi geri getirme (`Sinav → Sınav`; yalnızca uyarı verir), yazım hatasını kendiliğinden
+Hem unvan hem ad olabilen kelimeler (`Hakim Murat`, `Md. Rahman`) silinmez, uyarı verilir.
+
+Yapmadıkları: DOI, ISBN, yıl, cilt, sayı ve sayfa alanlarının denetimi; diakritiksiz Türkçeyi geri getirme (`Sinav → Sınav`; yalnızca uyarı verir), yazım hatasını kendiliğinden
 düzeltme (yalnızca uyarır), Almanca/Fransızca başlıkların harf düzeni.
 
 ## Kurulum

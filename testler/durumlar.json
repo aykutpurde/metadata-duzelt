@@ -153,5 +153,13 @@
  {"ad": "PDF yazı tipi kodlaması (Ġ đ Ģ)", "kayit": {"itemType": "journalArticle", "fields": {"title": "Kara - DANIġTAY ve ĠDARE MAHKEMESĠ KARARLARI IġIĞINDA BirleĢmiĢ Milletler ve Türkđye", "language": "tr"}, "creators": []},
   "bekle": {"title": "Kara - Danıştay ve İdare Mahkemesi Kararları Işığında Birleşmiş Milletler ve Türkiye"}},
  {"ad": "küçültülmüş mojibake (ekran: Usã›L)", "kayit": {"itemType": "journalArticle", "fields": {"title": "6352 Sayı Ve 02.07.2012 Tarihli Kanun İle İdari Yargılama Usã›L Kanunu'nda Yapılan Yeniliklere Dair Bir İnceleme", "language": "tr"}, "creators": []},
-  "bekle": {"title": "6352 Sayı ve 02.07.2012 Tarihli Kanun ile İdari Yargılama Usûl Kanunu'nda Yapılan Yeniliklere Dair Bir İnceleme"}}
+  "bekle": {"title": "6352 Sayı ve 02.07.2012 Tarihli Kanun ile İdari Yargılama Usûl Kanunu'nda Yapılan Yeniliklere Dair Bir İnceleme"}},
+ {"ad": "Türk dergisindeki İngilizce makale: dergi adında i̇ artığı üretilmez", "kayit": {"itemType": "journalArticle", "fields": {"title": "The Right to a Fair Trial in Administrative Law", "language": "en", "publicationTitle": "ANKARA ÜNİVERSİTESİ HUKUK FAKÜLTESİ DERGİSİ"}, "creators": []},
+  "bekle": {"publicationTitle": "Ankara Üniversitesi Hukuk Fakültesi Dergisi"}, "dokunma": ["title", "language"]},
+ {"ad": "listede olmayan kısaltma özetten tanınır", "kayit": {"itemType": "journalArticle", "fields": {"title": "ENÜK KARARLARININ YARGISAL DENETİMİ", "language": "tr", "abstractNote": "Çalışmada Enerji Üst Kurulu (ENÜK) kararları incelenmektedir."}, "creators": []},
+  "bekle": {"title": "ENÜK Kararlarının Yargısal Denetimi"}},
+ {"ad": "Hakim ilk ad olabilir: silinmez, uyarılır", "kayit": {"itemType": "journalArticle", "fields": {"title": "Türk İdare Hukuku", "language": "tr"}, "creators": [{"firstName": "Hakim Murat", "lastName": "Demir", "fieldMode": 0, "creatorType": "author"}]},
+  "oneriYok": true, "uyari": 1},
+ {"ad": "İspanyolca başlığa fr yazılmaz", "kayit": {"itemType": "journalArticle", "fields": {"title": "El derecho de la administración y la protección de los derechos"}, "creators": []},
+  "bekle": {"language": "es"}, "dokunma": ["title"]}
 ]

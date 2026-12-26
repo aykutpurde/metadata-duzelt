@@ -29,7 +29,9 @@ SEGBİS UYAP BİMER CİMER TİHEK KİK KİT BOTAŞ TPAO TEDAŞ EÜAŞ ETKB MAPEG
 OECD AGİT AİHK BMMYK UNHCR NATO ILO WIPO WWF IUCN IPCC UNFCCC COP COP26 COP27 COP28 EEA EFTA CEDAW ICCPR ICESCR UNCLOS PACE
 TCMB BİST KOSGEB OSB KOBİ İSO İTO ATO TOBB TÜSİAD MÜSİAD DİSK TÜRK-İŞ HAK-İŞ KESK TTB TBB TÜRMOB AYİM ASYM YSK RG TC T.C. E. K.
 D. HGK CGK İBK GmbH AG SA SpA Ltd LLC Inc PhD LLM LL.M. UYAP e-Devlet e-İmza AB-ABD ABAD AİHMK CEDAW ICSID UNCITRAL WTO GATT
-NAFTA ASEAN BRICS G20 G7 OPEC IAEA IEA HUMK CMUK MK BK VUK DMK AATUHK ÇK PVSK FSEK SMK TKHK MÖHUK KMK İSG GVK KVK DSÖ`.split(/\s+/).filter(Boolean));
+NAFTA ASEAN BRICS G20 G7 OPEC IAEA IEA HUMK CMUK MK BK VUK DMK AATUHK ÇK PVSK FSEK SMK TKHK MÖHUK KMK İSG GVK KVK DSÖ
+EPİAŞ TEİAŞ TETAŞ TKİ BEDAŞ AYEDAŞ İGDAŞ İSKİ ASKİ İZSU İETT TÜVTÜRK TÜPRAŞ TÜRKSAT TMSF KGK MKK TPMK TÜRKPATENT TPE
+TÜBA ÖSYM ÖYM DGM KYOK HAGB AİHSM İHAM İHAS AİHB TİSK MEMUR-SEN TÜRKAK TSE SHGM TKGM DMO TMO ÇAYKUR TÜRKŞEKER PKK FETÖ`.split(/\s+/).filter(Boolean));
 
 	// Özel adlar: kanonik biçim. Uzun ifadeler önce eşleştirilir.
 	const OZEL_ADLAR_TR = `Avrupa İnsan Hakları Mahkemesi|Avrupa İnsan Hakları Sözleşmesi|Avrupa İnsan Hakları Komisyonu|Avrupa Birliği Adalet Divanı|Avrupa Birliği Temel Haklar Şartı|Avrupa Birliği|Avrupa Konseyi|Avrupa Parlamentosu|Avrupa Komisyonu|Avrupa Yeşil Mutabakatı|Avrupa Sosyal Şartı|Birleşmiş Milletler|Anayasa Mahkemesi|Türkiye Büyük Millet Meclisi|Danıştay İdari Dava Daireleri Kurulu|Danıştay Vergi Dava Daireleri Kurulu|Bölge İdare Mahkemesi|Bölge Adliye Mahkemesi|Yargıtay Hukuk Genel Kurulu|Yargıtay Ceza Genel Kurulu|Uyuşmazlık Mahkemesi|Kamu Denetçiliği Kurumu|Kişisel Verileri Koruma Kurulu|Kişisel Verileri Koruma Kurumu|Kişisel Verilerin Korunması Kanunu|Türk Ceza Kanunu|Türk Medeni Kanunu|Türk Medenî Kanunu|Türk Borçlar Kanunu|Türk Ticaret Kanunu|İdari Yargılama Usulü Kanunu|Ceza Muhakemesi Kanunu|Hukuk Muhakemeleri Kanunu|İcra ve İflas Kanunu|İş Kanunu|Çevre Kanunu|Maden Kanunu|İmar Kanunu|Kamu İhale Kanunu|Kamulaştırma Kanunu|Bilgi Edinme Hakkı Kanunu|Devlet Memurları Kanunu|Belediye Kanunu|Büyükşehir Belediyesi Kanunu|Kabahatler Kanunu|Vergi Usul Kanunu|Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu|Kanun Hükmünde Kararname|Cumhurbaşkanlığı Kararnamesi|sayılı Kanun|sayılı Cumhurbaşkanlığı Kararnamesi|sayılı Kanun Hükmünde Kararname|sayılı Yönetmelik|Cumhurbaşkanlığı|Cumhurbaşkanı|Osmanlı Devleti|Osmanlı İmparatorluğu|Osmanlı|Türkiye Cumhuriyeti|Türkiye|Türk|Türkçe|Avrupa|Amerika Birleşik Devletleri|Amerika|Amerikan|Almanya|Alman|Fransa|Fransız|İngiltere|İngiliz|Birleşik Krallık|İtalya|İtalyan|İspanya|Hollanda|İsviçre|Avusturya|Rusya|Rus|Çin|Japonya|Yunanistan|Kıbrıs|Suriye|Irak|İran|Azerbaycan|Ukrayna|Polonya|Belçika|İsveç|Norveç|Danimarka|Finlandiya|Kanada|Avustralya|Hindistan|Brezilya|Pakistan|Afrika|Asya|Ortadoğu|Orta Doğu|Balkanlar|Kafkasya|Akdeniz|Karadeniz|Ege|Marmara|Anadolu|Trakya|Ankara|İstanbul|İzmir|Bursa|Antalya|Diyarbakır|Konya|Adana|Muğla|Çanakkale|Edirne|Trabzon|Samsun|Erzurum|Van|Paris|Londra|Strazburg|Lüksemburg|Brüksel|Berlin|Viyana|Roma|Washington|Lahey|Cenevre|Anayasa|Danıştay|Yargıtay|Sayıştay|Meclis|İslam|İslami|Hristiyan|Hıristiyan|Yahudi|Musevi|Kur'an|Kur’an|Bizans|Selçuklu|Atatürk|Tanzimat|Meşrutiyet|Cumhuriyet|Paris Anlaşması|Paris İklim Anlaşması|Kyoto Protokolü|Stockholm|Rio|Aarhus Sözleşmesi|Lizbon Antlaşması|Maastricht|Roma Statüsü|Cenevre Sözleşmesi|Covid-19|Kovid-19|Dünya Bankası|Dünya Sağlık Örgütü|Dünya Ticaret Örgütü|Uluslararası Adalet Divanı|Uluslararası Ceza Mahkemesi|Uluslararası Çalışma Örgütü|Uluslararası Para Fonu|Venedik Komisyonu|Federal Anayasa Mahkemesi|Alman Federal Anayasa Mahkemesi|Fransız Danıştayı|Conseil d'État|Conseil d’État|Conseil d'Etat|Conseil d’Etat|Conseil Constitutionnel|Bundesverfassungsgericht|Yüksek Seçim Kurulu|Hâkimler ve Savcılar Kurulu|Hakimler ve Savcılar Kurulu|Radyo ve Televizyon Üst Kurulu|Rekabet Kurumu|Rekabet Kurulu|Sermaye Piyasası Kurulu|Bankacılık Düzenleme ve Denetleme Kurumu|Enerji Piyasası Düzenleme Kurumu|Bilgi Teknolojileri ve İletişim Kurumu|Kamu İhale Kurumu|Kamu Gözetimi Kurumu|Milli Eğitim Bakanlığı|Millî Eğitim Bakanlığı|Sağlık Bakanlığı|Adalet Bakanlığı|İçişleri Bakanlığı|Dışişleri Bakanlığı|Çevre, Şehircilik ve İklim Değişikliği Bakanlığı|Çevre ve Şehircilik Bakanlığı|Enerji ve Tabii Kaynaklar Bakanlığı|Tarım ve Orman Bakanlığı|Hazine ve Maliye Bakanlığı|Maden ve Petrol İşleri Genel Müdürlüğü|Devlet Su İşleri|Orman Genel Müdürlüğü|Karayolları Genel Müdürlüğü|Türkiye İstatistik Kurumu|Türkiye Barolar Birliği|Türkiye Odalar ve Borsalar Birliği|Ankara Barosu|İstanbul Barosu|Ankara Üniversitesi|İstanbul Üniversitesi|Galatasaray Üniversitesi|Marmara Üniversitesi|Hacettepe Üniversitesi|Gazi Üniversitesi|Dokuz Eylül Üniversitesi|Selçuk Üniversitesi|Akdeniz Üniversitesi|Bilkent Üniversitesi|Koç Üniversitesi|Yıldırım Beyazıt|Hacı Bayram Veli|Rawls|Kant|Hegel|Kelsen|Schmitt|Dworkin|Hart|Habermas|Marx|Weber|Duguit|Hauriou|Montesquieu|Rousseau|Locke|Hobbes|Aristoteles|Aristo|Platon|Sokrates|Foucault|Luhmann|Fuller|Radbruch|Jellinek|Laband|Otto Mayer|Carl Schmitt|Hans Kelsen|John Rawls|Jürgen Habermas|Ronald Dworkin|Léon Duguit|Maurice Hauriou|Karl Renner|Karl Marx|Max Weber|Niklas Luhmann|Gustav Radbruch|Onar|Duran|Günday|Gözler|Özbudun|Tanör|Kaboğlu|Sancar|Google|Microsoft|OpenAI|Meta|Facebook|Twitter|Amazon|Apple|Tesla|Urgenda|Marmara Denizi|Kaz Dağları|İkizköy|Akbelen|Kirazlı|Cerattepe|Bergama|Fırat|Dicle|Kızılırmak|Sakarya`.split("|");
@@ -40,6 +42,7 @@ NAFTA ASEAN BRICS G20 G7 OPEC IAEA IEA HUMK CMUK MK BK VUK DMK AATUHK ÇK PVSK F
 	const KUCUK_TR = new Set(("ve ile ya veya yahut veyahut ki da de mi mı mu mü"
 		+ " v vs c m md f s bkz vd vb krş"                      // atıf kısaltmaları: v. (versus), m. (madde), f. (fıkra), s. (sayfa)
 		+ " and of the or to for nor with from by").split(" "));   // Türkçe başlık içindeki İngilizce karar/eser adları (Türkçede karşılığı olmayanlar)
+	const TEK_HARF_KISALTMA = new Set("c m f s".split(" "));   // madde/fıkra/sayfa; "Hepatit C", "S Tipi" değil (bkz. harfAdi)
 	const KUCUK_EN = new Set("a an the and or but nor of in on at to for by with from as v vs via per".split(" "));
 	// Karışık yazımlı kısaltmalar (e-Devlet, ChatGPT, GmbH…) küçük harfli anahtarla: "E-DEVLET" → "e-Devlet"
 	const KISALTMA_KUCUK = new Map([...KISALTMALAR].filter((k) => k !== k.toUpperCase()).map((k) => [dil.kucult(k, "tr"), k]));
@@ -158,8 +161,12 @@ NAFTA ASEAN BRICS G20 G7 OPEC IAEA IEA HUMK CMUK MK BK VUK DMK AATUHK ÇK PVSK F
 		return buyukKosular(metin.split(/(\s+)/), d).some(Boolean);
 	}
 
+	/** Roma rakamı mı. L, C, D, M içeren diziler yalnızca büyük yazılmışsa sayılır: "di", "Di", "mi", "Mix", "Civ" kelimedir. */
 	function romen(core, son) {
 		let u = core.toUpperCase();
+		if (u == "DI" || (/[LCDM]/.test(u) && core !== u)) {
+			return false;    // "CORTE DI CASSAZIONE", "Udo Di Fabio": 501 değil
+		}
 		if (!/^(?=[IVXLCDM])M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(u)) {
 			return false;
 		}
@@ -178,6 +185,13 @@ NAFTA ASEAN BRICS G20 G7 OPEC IAEA IEA HUMK CMUK MK BK VUK DMK AATUHK ÇK PVSK F
 			return false;
 		}
 		return !(/^\p{N}+$/u.test(core) || romen(core, son) || harfler(core).length < 2 || NOKTALI_KISALTMA.test(core));
+	}
+
+	/** Büyük yazılmış tek harf atıf kısaltması değil, ad mı: "Hepatit C", "S Tipi Cezaevi", "Carl S. Kaya".
+	 *  Noktalı ve ardından sayı geliyorsa ("M. 134", "S. 12") kısaltmadır. */
+	function harfAdi(core, son, sonraki) {
+		return TEK_HARF_KISALTMA.has(core.toLowerCase()) && core !== core.toLowerCase()
+			&& !(son.startsWith(".") && /^[^\p{L}\p{N}]*\p{N}/u.test(sonraki || ""));
 	}
 
 	function istisnaHaritasi(istisnalar) {
@@ -225,9 +239,12 @@ NAFTA ASEAN BRICS G20 G7 OPEC IAEA IEA HUMK CMUK MK BK VUK DMK AATUHK ÇK PVSK F
 			return dil.kucult(core, d);   // madde kısaltması "m." Roma rakamı (M = 1000) değil
 		}
 		if (romen(core, o.son)) {
-			return up;
+			return core.toUpperCase();   // Türkçe yerelle "iii" → "İİİ" olmasın
 		}
 		let L = harfler(core);
+		if (d == "tr" && core.toLowerCase() == "di") {
+			return core === "DI" ? "Di" : core;   // İtalyanca "di": Türkçe yerelle "Dİ"/"dı" olmasın
+		}
 		if (!o.allCaps) {
 			if (/\d/.test(core)) {
 				return core;              // COVID-19, 5G, 2023
@@ -241,6 +258,9 @@ NAFTA ASEAN BRICS G20 G7 OPEC IAEA IEA HUMK CMUK MK BK VUK DMK AATUHK ÇK PVSK F
 		}
 		else if ((/\d/.test(core) && L.length) || (o.parantez && L.length <= 6 && core === up)) {
 			return core;                  // COVID-19 gibi karışık; tamamı büyük başlıkta "(IOI)" gibi parantez içi kısaltma
+		}
+		if (o.allCaps && L.length >= 2 && core === up && !/[AEIİOÖUÜÂÎÛY]/u.test(core)) {
+			return core;                  // sesli harfi yok: "TKGM", "KDK" kelime olamaz
 		}
 		let w = dil.kucult(core, d);
 		if (o.cap && L.length) {
@@ -363,6 +383,9 @@ NAFTA ASEAN BRICS G20 G7 OPEC IAEA IEA HUMK CMUK MK BK VUK DMK AATUHK ÇK PVSK F
 			else if (kanunKisaltmasi(core, tokens, i, d)) {
 				r = core;
 			}
+			else if (d == "tr" && harfAdi(core, son, tokens[i + 2])) {
+				r = core;
+			}
 			else if (!zorunlu && kucuk.has(low) && !latince && !(core == "V" && !(son.startsWith(".") && tokens[i + 2]))) {
 				// "Values V", "Kesitler V": Roma rakamı; "Mıaılhe V. Fransa": versus
 				r = low;
@@ -468,6 +491,22 @@ lt ls ly gh dy gy sm dt ck ks mp fs ps ws gs hy ky ct ph tz pp mt xt rv ft yd nc
 		return liste;
 	}
 
+	/** Özette kısaltma olduğu belli kelimeler: parantez içinde "(EPİAŞ)" ya da kesme ekli "EPİAŞ'ın". Başlık TAMAMI BÜYÜK
+	 *  olduğunda kısaltma ile kelime ayırt edilemez; özet karışık yazıldığı için ayırt edilir. */
+	function ozettenKisaltmalar(ozet) {
+		if (!ozet || tamamiBuyuk(ozet)) {
+			return [];
+		}
+		let out = new Set();
+		for (let m of ozet.matchAll(/\((\p{Lu}{3,8})\)|(?<![\p{L}\p{N}])(\p{Lu}{3,8})['’]\p{Ll}/gu)) {
+			let k = m[1] || m[2];
+			if (!dil.SIK.tr.includes(dil.kucult(k, "tr"))) {
+				out.add(k);
+			}
+		}
+		return [...out];
+	}
+
 	const KISA_KELIME = 4;
 	const SONDA_KALMAZ = new Set([...KUCUK_TR, ...KUCUK_EN, "bir"]);
 
@@ -505,6 +544,8 @@ lt ls ly gh dy gy sm dt ck ks mp fs ps ws gs hy ky ct ph tz pp mt xt rv ft yd nc
 	}
 
 	const BASLIK_ALANLARI = new Set(["title", "shortTitle", "bookTitle", "proceedingsTitle", "encyclopediaTitle", "dictionaryTitle"]);
+	// Eseri içeren kaynağın başlığı: dili eserinkinden farklı olabilir (Türkçe kitapta İngilizce bölüm)
+	const KAP_ALANLARI = new Set(["bookTitle", "proceedingsTitle", "encyclopediaTitle", "dictionaryTitle"]);
 	const AD_ALANLARI = new Set(["publicationTitle", "series", "seriesTitle", "publisher", "university", "institution", "websiteTitle", "blogTitle", "forumTitle", "place", "court", "reporter", "conferenceName", "meetingName", "programTitle", "network", "label", "studio", "company", "distributor"]);
 
 	function uygula(metin, baglam = {}) {
@@ -513,6 +554,14 @@ lt ls ly gh dy gy sm dt ck ks mp fs ps ws gs hy ky ct ph tz pp mt xt rv ft yd nc
 			return { metin, degisiklikler };
 		}
 		let d = baglam.dil;
+		if (AD_ALANLARI.has(baglam.alan) || (KAP_ALANLARI.has(baglam.alan) && tamamiBuyuk(metin))) {
+			d = dil.adDili(metin, d);
+		}
+		else if (KAP_ALANLARI.has(baglam.alan)) {
+			let t = dil.tespit(metin);
+			d = t.guven == "yuksek" ? t.dil : d;
+		}
+		baglam = { ...baglam, dil: d };
 		let s = metin;
 		let stil = baglam.stil || "baslik";
 		if (BASLIK_ALANLARI.has(baglam.alan)) {
@@ -590,5 +639,5 @@ lt ls ly gh dy gy sm dt ck ks mp fs ps ws gs hy ky ct ph tz pp mt xt rv ft yd nc
 		return { metin: s, degisiklikler };
 	}
 
-	return { uygula, ingilizceKucukKelimeler, ingilizceParantez, latinceIfadeler, yazimSupheli, kisaBaslik, kisaBaslikKesik, cumleDuzeni, baslikDuzeni, tamamiBuyuk, titleCaseGibi, buyukKosuVar, ozelAdlar, KISALTMALAR, OZEL_ADLAR_TR, OZEL_ADLAR_EN, BASLIK_ALANLARI, AD_ALANLARI };
+	return { uygula, ozettenKisaltmalar, ingilizceKucukKelimeler, ingilizceParantez, latinceIfadeler, yazimSupheli, kisaBaslik, kisaBaslikKesik, cumleDuzeni, baslikDuzeni, tamamiBuyuk, titleCaseGibi, buyukKosuVar, ozelAdlar, KISALTMALAR, OZEL_ADLAR_TR, OZEL_ADLAR_EN, BASLIK_ALANLARI, AD_ALANLARI };
 });
