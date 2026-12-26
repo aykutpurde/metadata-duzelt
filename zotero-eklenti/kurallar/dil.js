@@ -1,12 +1,13 @@
 /* Metadata Düzelt — dil kuralları (saf fonksiyonlar, Zotero'ya bağımlı değil).
  *
- * tespit(metin)      → { dil: "tr"|"en"|"de"|null, guven: "yuksek"|"orta"|null, puan, sahteI? }
+ * tespit(metin)      → { dil: "tr"|"en"|"de"|"fr"|"es"|"it"|"nl"|"az"|null, guven: "yuksek"|"orta"|null, puan, sahteI? }
  *                      sahteI: metin yabancı dilde ama Türkçe yerelle büyütülüp küçültülmüş ("Internatıonal")
  * parcalar(metin)    → [{ ayirac, metin, son?, dil, sahteI }]: farklı dildeki başlık parçaları
  *                      ("Türkçe – English", "TÜRKÇE BAŞLIK English title", "Türkçe başlık (English title)");
  *                      aynı dildeki parçalar birleşik kalır. Metin geri kurulurken: ayirac + metin + (son || "")
  * acilimMi(k, ic)    → "SIGMA (Support for … Management)": k, parantezdeki açılımın kısaltması mı
  * sahteIDuzelt(m)    → yabancı dildeki parçalarda ı → i, İ → I
+ * adDili(ad, d)      → TAMAMI BÜYÜK dergi/yayınevi/kurum adının kendi dili (eserin dilinden bağımsız); kanıt yoksa d
  * normalize(kod)     → Zotero language alanı için düzgün kod ("tr-TR" → "tr", "eng" → "en") ya da null
  * kucult/buyult      → Türkçe yerelli küçük/büyük harf (I→ı, İ→i)
  */
@@ -24,6 +25,8 @@
 	const TR_GUCLU = /[ğşıİĞŞ]/g;          // yalnızca Türkçede (ve birkaç dilde) bulunan harfler
 	const TR_ZAYIF = /[çöüÇÖÜâîû]/g;       // Türkçede sık, ama Almanca/Fransızcada da var
 	const DE_GUCLU = /[äßÄ]/g;
+	const AZ_GUCLU = /[əƏ]/g;              // Azerice; ğ ş ı orada da var, tek başına Türkçe kanıtı değil
+	const YABANCI_HARF = /[ăĂţŢțȚșȘêÊěĚňŇñÑãÃõÕ]/;   // Rumence, Kürtçe, Türkmence…: ş/ı içerse de Türkçe sayılmasın
 
 	const SIK = {
 		tr: "ve ile bir bu şu için olarak üzerine hakkında ilişkin açısından bağlamında arasında sonra önce gibi kadar daha çok olan olup mi mı mu mü de da ki ya veya ancak ise göre karşı ilgili hukuk hukuku hukukunda hukukundaki hukuksal hukuki kanun kanunu kanunun mahkeme mahkemesi mahkemesinin karar kararı kararları kararlarının değerlendirme değerlendirilmesi değerlendirmesi sorunu sorunlar kavramı ışığında çerçevesinde türk türkiye idare idari anayasa anayasal ceza dergisi üniversitesi yargı yargısal hak hakkı hakları yeni genel özel temel uluslararası kamu devlet devletin yönetimi yönetim sistemi üzerindeki ilkesi ilkeleri çevre çevresel inceleme analizi yaklaşım yaklaşımı örneği bakımından yoluyla aracılığıyla hükmünde sayılı tarihli".split(" "),
@@ -33,11 +36,17 @@
 		de: ("der die das und des von im für zur zum mit ein eine recht rechts auf als bei dem den nach über durch aus oder nicht sind wird werden zwischen gegen unter"
 			+ " einer eines einem überblick aktuellen entwicklung entwicklungen türkischen deutschen internationalen europäischen verfassung rechtsprechung verwaltung staat schutz schutzrecht ausländerrecht").split(" "),
 		fr: "le la les des du de et dans pour sur une un par au aux droit droits est sont contre entre".split(" "),
+		// fr ile ortak kelimeler (la, de, un…) burada da sayılır: kanıt yalnızca onlarsa iki dil başa baş kalır, güven düşer
+		es: "el la los las de del y en un una por para con sobre como su sus al entre contra derecho derechos ley estado administración administrativo constitucional justicia protección jurisprudencia".split(" "),
+		it: "il lo la gli di del della dello dei degli delle nel nella nei e ed un una uno per con sul sulla dal dalla tra fra diritto diritti legge stato amministrativo amministrativa costituzionale giustizia tutela".split(" "),
+		nl: "de het een van en voor met op te zijn bij naar tot aan tussen recht rechten wet bescherming bestuursrecht grondwet".split(" "),
 	};
 	const SIK_SET = {};
 	for (let k of Object.keys(SIK)) {
 		SIK_SET[k] = new Set(SIK[k]);
 	}
+
+	const TR_ORTAK = new Set("de da ki o bu".split(" "));
 
 	function kucult(s, dil) {
 		return s.toLocaleLowerCase(dil == "tr" ? "tr" : "en-US");
@@ -54,7 +63,9 @@
 	function tespitHam(metin) {
 		let say = (re) => (metin.match(re) || []).length;
 		let trG = say(TR_GUCLU), trZ = say(TR_ZAYIF), deG = say(DE_GUCLU);
-		let puan = { tr: trG * 3 + trZ * 0.5, en: 0, de: deG * 3 + trZ * 0.3, fr: 0 };
+		let azG = say(AZ_GUCLU);
+		let puan = { tr: trG * 3 + trZ * 0.5, en: 0, de: deG * 3 + trZ * 0.3, fr: 0, es: 0, it: 0, nl: 0, az: 0 };
+		let trKelime = 0;   // yalnızca Türkçe olabilecek kelime/ek ("de", "da" Felemenkçe, Fransızca, İtalyancada da var)
 		// Türkçe kelimeler Türkçe yerelle, ötekiler genel kuralla küçültülür ("In" → "in", "ın" değil)
 		let ham = metin.split(/[^\p{L}]+/u).filter(Boolean);
 		for (let w of ham) {
@@ -62,6 +73,7 @@
 			for (let k of Object.keys(SIK_SET)) {
 				if (SIK_SET[k].has(k == "tr" ? trW : enW)) {
 					puan[k] += 2;
+					trKelime += k == "tr" && !TR_ORTAK.has(trW) ? 1 : 0;
 				}
 			}
 		}
@@ -69,16 +81,21 @@
 		for (let w of kelimeler(metin)) {
 			if (w.length > 5 && /(ında|inde|unda|ünde|ları|leri|sının|sinin|nın|nin|lığı|liği|lık|lik|ması|mesi)$/.test(w)) {
 				puan.tr += 1;
+				trKelime++;
 			}
+		}
+		if (azG) {
+			puan.az = puan.tr + azG * 3;   // "ə" Türkçede yok: Türkçe görünen her şey Azerice kanıtıdır
+			puan.tr = 0;
 		}
 		let sirali = Object.entries(puan).sort((a, b) => b[1] - a[1]);
 		let [dil, en] = sirali[0];
 		let ikinci = sirali[1][1];
-		if (en < 2) {
+		if (en < 2 || (dil == "tr" && !trG && !trZ && !trKelime)) {
 			return { dil: null, guven: null, puan };
 		}
 		let guven = (en >= 5 && en >= ikinci * 2) || (dil == "tr" && trG >= 2) ? "yuksek" : "orta";
-		if (dil == "tr" && trG == 0 && trZ == 0 && en < 6) {
+		if (dil == "tr" && ((trG == 0 && trZ == 0 && en < 6) || (!trKelime && YABANCI_HARF.test(metin)))) {
 			guven = "orta";
 		}
 		return { dil, guven, puan };
@@ -219,6 +236,26 @@
 		return ps.map((p) => p.ayirac + (duzelt(p) ? sahteIDuzeltKelime(p.metin) : p.metin) + (p.son || "")).join("");
 	}
 
+	// Büyük yazılınca Türkçe harfi görünmeyen adlarda ("ADALET YAYINLARI") dili ele veren kökler
+	const AD_TR = /(?:^|[^\p{L}])(?:yayın|kitab|kitap|basım|basın|matbaa|baro|dergi|üniversite|fakülte|enstitü|bakanlı|kurum|kurul|başkanlı|müdürlü|mahkeme|danıştay|yargı|hukuk|bilim|araştırma|vakf|vakıf|derne|belediye|ofset|ticaret|sanayi|türk|adalet|seçkin)/u;
+	const AD_EN = /(?:^|[^\p{L}])(?:universit|press|publish|journal|review|international|law|legal|studies|societ|association|institut|research|science|books?|verlag|zeitschrift|revue|rivista|revista|editions?|éditions|editore|editorial|quarterly|bulletin|annals|archiv|court|council|commission|ministry|department|office|foundation|climate|litigation|policy|environment|oxford|cambridge|springer|routledge|elgar)/u;
+
+	/** Dergi, yayınevi ve kurum adının dili eserin dilinden bağımsızdır: Türk dergisindeki İngilizce makalede
+	 *  "ÜNİVERSİTESİ" Türkçe, İngilizce dergideki Türkçe makalede "INTERNATIONAL" İngilizce yerelle küçültülmeli. */
+	function adDili(ad, d) {
+		if (/[ğşıİĞŞ]/.test(ad)) {
+			return "tr";
+		}
+		let en = AD_EN.test(kucult(ad, "en")), tr = AD_TR.test(kucult(ad, "tr"));
+		if (en != tr) {
+			return en ? (d && d != "tr" ? d : "en") : "tr";
+		}
+		if (en && /yayın|basım|kitabevi/u.test(kucult(ad, "tr"))) {
+			return "tr";     // "LEGAL YAYINCILIK"
+		}
+		return tespit(ad).dil || d;
+	}
+
 	const ES = {
 		tr: /^(tr|tur|tr[-_][a-z]+|turkish|türkçe|turkce)$/i,
 		en: /^(en|eng|english|en[-_]?us|en[-_]?gb|en[-_]?au|en[-_]?ca|en[-_]?europe|en[-_]?[a-z]+)$/i,
@@ -253,5 +290,5 @@
 		return null;   // 'scheme="ISO639-1"' gibi çöp
 	}
 
-	return { tespit, normalize, kucult, buyult, kelimeler, parcalar, sahteIDuzelt, sahteIDuzeltKelime, acilimMi, SIK };
+	return { tespit, adDili, normalize, kucult, buyult, kelimeler, parcalar, sahteIDuzelt, sahteIDuzeltKelime, acilimMi, SIK };
 });

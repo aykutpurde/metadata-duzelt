@@ -131,12 +131,18 @@
 		let d = dilBelirle(fields, oneriler);
 		let baglamTemel = { dil: d, stil: ayarlar.stil || "baslik", titleCaseDonustur: ayarlar.titleCaseDonustur !== false, istisnalar: ayarlar.istisnalar || [], adSozluk: ayarlar.adSozluk || null };
 
+		let kisaltmalar = harf.ozettenKisaltmalar(fields.abstractNote);
+
 		for (let alan of METIN_ALANLARI) {
 			let eski = fields[alan];
 			if (typeof eski != "string" || !eski) {
 				continue;
 			}
 			let baglam = { ...baglamTemel, alan };
+			if (kisaltmalar.length && harf.BASLIK_ALANLARI.has(alan) && harf.tamamiBuyuk(eski)) {
+				let kullanici = baglam.istisnalar instanceof Map ? [...baglam.istisnalar.values()] : baglam.istisnalar;
+				baglam.istisnalar = [...kisaltmalar, ...kullanici];   // aynı kelimede kullanıcının yazımı geçerli
+			}
 			let kurallar = [];
 			let r = karakter.uygula(eski, baglam);
 			kurallar.push(...r.degisiklikler);

@@ -157,6 +157,29 @@ esit("PDF son kelime sınırı", [dogrula.pdfEslesme("İHAM PERSPEKTİFİ\nAhmet
 	esit("doğrula dil satırı yok", dogrula.degerlendir({ alan: "language", eski: "", yeni: "tr" }, { pdf }), null);
 }
 
+// 0.2.6: ad alanının dili, "di", tek harfler, yabancı diller, unvan/ad belirsizliği, kısaltmalar
+{
+	let ad = (metin, d) => harf.uygula(metin, { alan: "publicationTitle", dil: d }).metin;
+	esit("dergi adı kendi diliyle küçülür", [ad("ANKARA ÜNİVERSİTESİ HUKUK FAKÜLTESİ DERGİSİ", "en"), ad("ADALET YAYINLARI ANKARA", "en"), ad("LEGAL YAYINCILIK", "en")],
+		["Ankara Üniversitesi Hukuk Fakültesi Dergisi", "Adalet Yayınları Ankara", "Legal Yayıncılık"]);
+	esit("yabancı dergi adı Türkçe eserde", [ad("INTERNATIONAL JOURNAL OF LEGAL STUDIES", "tr"), ad("OXFORD UNIVERSITY PRESS", "tr"), ad("CLIMATE CHANGE LITIGATION", "tr"), ad("HART PUBLISHING", "tr")],
+		["International Journal of Legal Studies", "Oxford University Press", "Climate Change Litigation", "Hart Publishing"]);
+	esit("kitap adı bölümden farklı dilde", [harf.uygula("TÜRK İDARE HUKUKU İNCELEMELERİ", { alan: "bookTitle", dil: "en" }).metin, harf.uygula("INTERNATIONAL ENVIRONMENTAL LAW", { alan: "bookTitle", dil: "tr" }).metin],
+		["Türk İdare Hukuku İncelemeleri", "International Environmental Law"]);
+	let tr = (t) => harf.baslikDuzeni(t, { dil: "tr" });
+	esit("di Roma rakamı değil", ["Türk Hukukunda Corte di Cassazione Kararları", "Udo Di Fabio'nun Devlet Anlayışı", "LUCA DI MARCO VE HUKUK DEVLETİ"].map(tr),
+		["Türk Hukukunda Corte di Cassazione Kararları", "Udo Di Fabio'nun Devlet Anlayışı", "Luca Di Marco ve Hukuk Devleti"]);
+	esit("Roma rakamları korunur", ["II. Abdülhamid ve XIX. yüzyıl", "Kesitler iii", "MCMXC YILINDA HUKUK DEVLETİ"].map(tr), ["II. Abdülhamid ve XIX. Yüzyıl", "Kesitler III", "MCMXC Yılında Hukuk Devleti"]);
+	esit("tek harf ad", ["Hepatit C Hastaları ve S Tipi Cezaevleri", "HEPATİT C HASTALARININ SAĞLIK HAKKI", "Carl S. Kaya’nın Görüşleri", "Borçlar Kanunu M. 49 ve f. 2"].map(tr),
+		["Hepatit C Hastaları ve S Tipi Cezaevleri", "Hepatit C Hastalarının Sağlık Hakkı", "Carl S. Kaya’nın Görüşleri", "Borçlar Kanunu m. 49 ve f. 2"]);
+	esit("kısaltmalar", ["EPİAŞ VE TEİAŞ KARARLARININ DENETİMİ", "KDK KARARLARININ HUKUKİ NİTELİĞİ"].map(tr), ["EPİAŞ ve TEİAŞ Kararlarının Denetimi", "KDK Kararlarının Hukuki Niteliği"]);
+	esit("özetten kısaltma", harf.ozettenKisaltmalar("Enerji Üst Kurulu (ENÜK) kararları ve ABCED'in rolü (VE) (Ek) ÖZET"), ["ENÜK", "ABCED"]);
+	esit("dil tespit es/it/nl/az", ["El derecho de la administración y la protección de los derechos", "La tutela dei diritti e la giustizia amministrativa", "De bescherming van de rechten van de mens in de Grondwet", "Azərbaycan Respublikasının inzibati hüququ və şəxsiyyətin hüquqları"].map((t) => dil.tespit(t).dil),
+		["es", "it", "nl", "az"]);
+	esit("dil tespit fr", dil.tespit("Le droit des étrangers et les libertés dans la jurisprudence").dil, "fr");
+	esit("belirsiz unvan silinmez", ["Hakim Murat", "Md. Kamal", "Prof. Dr. Hakim Murat"].map(yazar.unvanSil), ["Hakim Murat", "Md. Kamal", "Hakim Murat"]);
+}
+
 console.log("Durum testleri (testler/durumlar.json)");
 let durumlar = JSON.parse(fs.readFileSync(path.join(__dirname, "durumlar.json"), "utf8"));
 for (let d of durumlar) {
